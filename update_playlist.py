@@ -224,74 +224,111 @@ def fetch_text(url: str, timeout: int = 15) -> Optional[str]:
         return None
 
 
+def _fetch_url_head(url: str, headers: Dict[str, str], max_bytes: int = 16384) -> Tuple[int, str, bytes]:
+    """Выполняет GET-запрос и возвращает (status, content_type, first_bytes)."""
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT, context=SSL_CONTEXT) as resp:
+        ct = (resp.headers.get("Content-Type") or "").lower()
+        chunk = resp.read(max_bytes)
+        return resp.status, ct, chunk
+
+
+def _extract_first_hls_child(m3u8_text: str, base_url: str, is_master: bool) -> Optional[str]:
+    """Извлекает URL первого варианта (из master) или первого сегмента (из media)."""
+    lines = [ln.strip() for ln in m3u8_text.splitlines() if ln.strip()]
+    for i, ln in enumerate(lines):
+        if is_master and ln.startswith("#EXT-X-STREAM-INF"):
+            for nxt in lines[i + 1:]:
+                if not nxt.startswith("#"):
+                    return urllib.parse.urljoin(base_url, nxt)
+        elif not is_master and ln.startswith("#EXTINF"):
+            for nxt in lines[i + 1:]:
+                if not nxt.startswith("#"):
+                    return urllib.parse.urljoin(base_url, nxt)
+    return None
+
+
 def check_stream(item: StreamItem) -> Optional[StreamItem]:
-    """Проверяет работоспособность потока: HTTP 200 и наличие #EXTM3U или видеосегментов."""
+    """Проверяет работоспособность потока: HTTP 200, валидный M3U8 без заглушек и доступный сегмент."""
+    low_url = item.url.lower()
+    if "uspeh.my" in low_url or "hls.tv" in low_url:
+        return None
+
     headers = {"User-Agent": item.user_agent or DEFAULT_UA}
     if item.referer:
         headers["Referer"] = item.referer
 
-    req = urllib.request.Request(item.url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT, context=SSL_CONTEXT) as resp:
-            if resp.status != 200:
-                return None
-            content_type = (resp.headers.get("Content-Type") or "").lower()
-            chunk = resp.read(16384)
-            if not chunk:
-                return None
-
-            text_sample = chunk.decode("utf-8", errors="ignore")
-            if "#EXTM3U" in text_sample:
-                # Отсеиваем заглушки с ошибкой токена / офлайна (например, /stub_55x/token.ts)
-                low_sample = text_sample.lower()
-                stub_markers = (
-                    "/stub_",
-                    "token.ts",
-                    "error.ts",
-                    "offline.ts",
-                    "stub.ts",
-                    "no_signal",
-                    "nosignal",
-                )
-                if any(marker in low_sample for marker in stub_markers):
-                    return None
-
-                # Пытаемся определить максимальное разрешение и битрейт из master-плейлиста
-                max_h = 0
-                max_bw = 0
-                for m in re.finditer(r"RESOLUTION=\d+x(\d+)", text_sample):
-                    max_h = max(max_h, int(m.group(1)))
-                for m in re.finditer(r"BANDWIDTH=(\d+)", text_sample):
-                    max_bw = max(max_bw, int(m.group(1)))
-
-                # Проверяем, есть ли внутри сегменты, варианты потока или валидные теги M3U8
-                has_media = (
-                    "#EXT-X-STREAM-INF" in text_sample
-                    or "#EXTINF" in text_sample
-                    or "#EXT-X-TARGETDURATION" in text_sample
-                    or ".ts" in text_sample.lower()
-                    or ".m4s" in text_sample.lower()
-                    or ".m3u8" in text_sample.lower()
-                )
-                if not has_media and len(text_sample.strip()) < 20:
-                    return None
-
-                item.res_height = max_h
-                item.bandwidth = max_bw
-                return item
-
-            # Проверка прямых видеопотоков (MPEG-TS, FLV, MP4)
-            is_ts = chunk[0] == 0x47 and (len(chunk) < 189 or chunk[188] == 0x47)
-            is_flv = chunk.startswith(b"FLV")
-            is_mp4 = b"ftyp" in chunk[:32]
-            is_video_ct = any(
-                vt in content_type
-                for vt in ("video/", "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/octet-stream")
-            )
-            if is_ts or is_flv or is_mp4 or (is_video_ct and b"<html" not in chunk[:512].lower()):
-                return item
-
+        status, content_type, chunk = _fetch_url_head(item.url, headers)
+        if status != 200 or not chunk:
             return None
+
+        text_sample = chunk.decode("utf-8", errors="ignore")
+        if "#EXTM3U" in text_sample:
+            low_sample = text_sample.lower()
+            stub_markers = (
+                "/stub_",
+                "token.ts",
+                "error.ts",
+                "offline.ts",
+                "stub.ts",
+                "no_signal",
+                "nosignal",
+            )
+            if any(marker in low_sample for marker in stub_markers):
+                return None
+
+            max_h = 0
+            max_bw = 0
+            for m in re.finditer(r"RESOLUTION=\d+x(\d+)", text_sample):
+                max_h = max(max_h, int(m.group(1)))
+            for m in re.finditer(r"BANDWIDTH=(\d+)", text_sample):
+                max_bw = max(max_bw, int(m.group(1)))
+
+            is_master = "#EXT-X-STREAM-INF" in text_sample
+            media_text = text_sample
+            media_base = item.url
+
+            if is_master:
+                child_url = _extract_first_hls_child(text_sample, item.url, is_master=True)
+                if not child_url:
+                    return None
+                c_status, _, c_chunk = _fetch_url_head(child_url, headers)
+                if c_status != 200 or not c_chunk:
+                    return None
+                media_text = c_chunk.decode("utf-8", errors="ignore")
+                media_base = child_url
+                if "#EXTM3U" not in media_text or any(m in media_text.lower() for m in stub_markers):
+                    return None
+
+            seg_url = _extract_first_hls_child(media_text, media_base, is_master=False)
+            if seg_url:
+                s_status, _, s_chunk = _fetch_url_head(seg_url, headers, max_bytes=512)
+                if s_status != 200 or not s_chunk:
+                    return None
+            elif not (
+                "#EXT-X-TARGETDURATION" in media_text
+                or ".ts" in media_text.lower()
+                or ".m4s" in media_text.lower()
+            ):
+                return None
+
+            item.res_height = max_h
+            item.bandwidth = max_bw
+            return item
+
+        # Проверка прямых видеопотоков (MPEG-TS, FLV, MP4)
+        is_ts = chunk[0] == 0x47 and (len(chunk) < 189 or chunk[188] == 0x47)
+        is_flv = chunk.startswith(b"FLV")
+        is_mp4 = b"ftyp" in chunk[:32]
+        is_video_ct = any(
+            vt in content_type
+            for vt in ("video/", "application/vnd.apple.mpegurl", "application/x-mpegurl", "application/octet-stream")
+        )
+        if is_ts or is_flv or is_mp4 or (is_video_ct and b"<html" not in chunk[:512].lower()):
+            return item
+
+        return None
     except Exception:
         return None
 
@@ -359,7 +396,8 @@ def load_previous_playlist(alias_map: Dict[str, int], tvg_map: Dict[str, int]) -
     try:
         content = PLAYLIST_FILE.read_text(encoding="utf-8")
         for item in parse_m3u_content(content, source_url="previous"):
-            if "hls.tv" in item.url.lower():
+            low_u = item.url.lower()
+            if "hls.tv" in low_u or "uspeh.my" in low_u or "/udp/" in low_u:
                 continue
             idx = match_channel(item, tvg_map, alias_map)
             if idx is not None:
@@ -369,18 +407,20 @@ def load_previous_playlist(alias_map: Dict[str, int], tvg_map: Dict[str, int]) -
     return prev
 
 
-def quality_sort_key(item: StreamItem) -> Tuple[int, int, int, int, int, int]:
-    """Ключ сортировки потоков: сначала чистые потоки без токенов, затем по качеству."""
+def quality_sort_key(item: StreamItem) -> Tuple[int, int, int, int, int, int, int]:
+    """Ключ сортировки: сначала чистые HLS-потоки без токенов и udpxy, затем HTTPS и качество."""
     low_url = item.url.lower()
     is_token_free = 0 if any(
         bad in low_url for bad in ("token=", "uspeh.my", "hls.tv", "ott.blue", "ott.pink")
     ) else 1
+    is_hls = 0 if "/udp/" in low_url else 1
     return (
         is_token_free,
+        is_hls,
+        1 if item.url.startswith("https://") else 0,
         item.res_height,
         item.name_quality,
         item.bandwidth,
-        1 if item.url.startswith("https://") else 0,
         1 if item.tvg_logo else 0,
     )
 
