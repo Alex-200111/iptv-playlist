@@ -36,7 +36,7 @@
 git init -b main
 git add .
 git commit -m "Initial IPTV playlist setup"
-git remote add origin https://github.com/МОЙ_НИК/РЕПО.git
+git remote add origin https://github.com/Alex-200111/iptv-playlist.git
 git push -u origin main
 ```
 
@@ -54,14 +54,14 @@ git push -u origin main
 4. Подождите ~1 минуту, пока статус станет зелёным (`✓`). После этого файлы `playlist.m3u`, `epg.xml.gz` и `report.txt` обновятся автоматически, а дальше будут обновляться сами два раза в день.
 
 ### Шаг 5. Какую ссылку вставить в Nuvio One
-Откройте **Nuvio One** → **Настройки** → **Live TV** → **M3U** и вставьте постоянную ссылку (заменив `МОЙ_НИК` и `РЕПО` на ваши):
+Откройте **Nuvio One** → **Настройки** → **Live TV** → **M3U** и вставьте постоянную ссылку:
 
 ```text
-https://raw.githubusercontent.com/МОЙ_НИК/РЕПО/main/playlist.m3u
+https://raw.githubusercontent.com/Alex-200111/iptv-playlist/main/playlist.m3u
 ```
 
 Телепрограмма (`epg.xml.gz`) уже прописана в шапке плейлиста (`url-tvg`) и подтянется автоматически. Если плеер попросит ссылку на EPG отдельно, вставьте:
 
 ```text
-https://raw.githubusercontent.com/МОЙ_НИК/РЕПО/main/epg.xml.gz
+https://raw.githubusercontent.com/Alex-200111/iptv-playlist/main/epg.xml.gz
 ```
