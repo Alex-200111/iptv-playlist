@@ -513,19 +513,20 @@ def main() -> int:
         if not chosen_logo:
             chosen_logo = next((s.tvg_logo for s in streams if s.tvg_logo), "")
 
-        for s in streams:
-            extinf = (
-                f'#EXTINF:-1 tvg-id="{chosen_tvg_id}" '
-                f'tvg-logo="{chosen_logo}" '
-                f'group-title="{cfg.group}",{cfg.name}'
-            )
-            output_lines.append(extinf)
-            if s.user_agent:
-                output_lines.append(f"#EXTVLCOPT:http-user-agent={s.user_agent}")
-            if s.referer:
-                output_lines.append(f"#EXTVLCOPT:http-referrer={s.referer}")
-            output_lines.append(s.url)
-            total_written_streams += 1
+        # Оставляем только один лучший рабочий поток на канал, чтобы каналы не дублировались в плеере
+        best = streams[0]
+        extinf = (
+            f'#EXTINF:-1 tvg-id="{chosen_tvg_id}" '
+            f'tvg-logo="{chosen_logo}" '
+            f'group-title="{cfg.group}",{cfg.name}'
+        )
+        output_lines.append(extinf)
+        if best.user_agent:
+            output_lines.append(f"#EXTVLCOPT:http-user-agent={best.user_agent}")
+        if best.referer:
+            output_lines.append(f"#EXTVLCOPT:http-referrer={best.referer}")
+        output_lines.append(best.url)
+        total_written_streams += 1
 
     if total_written_streams == 0:
         print("[ERROR] Ни одного рабочего потока не найдено! Существующий playlist.m3u не перезаписан.")
