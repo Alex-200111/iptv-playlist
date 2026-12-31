@@ -242,6 +242,20 @@ def check_stream(item: StreamItem) -> Optional[StreamItem]:
 
             text_sample = chunk.decode("utf-8", errors="ignore")
             if "#EXTM3U" in text_sample:
+                # Отсеиваем заглушки с ошибкой токена / офлайна (например, /stub_55x/token.ts)
+                low_sample = text_sample.lower()
+                stub_markers = (
+                    "/stub_",
+                    "token.ts",
+                    "error.ts",
+                    "offline.ts",
+                    "stub.ts",
+                    "no_signal",
+                    "nosignal",
+                )
+                if any(marker in low_sample for marker in stub_markers):
+                    return None
+
                 # Пытаемся определить максимальное разрешение и битрейт из master-плейлиста
                 max_h = 0
                 max_bw = 0
@@ -345,6 +359,8 @@ def load_previous_playlist(alias_map: Dict[str, int], tvg_map: Dict[str, int]) -
     try:
         content = PLAYLIST_FILE.read_text(encoding="utf-8")
         for item in parse_m3u_content(content, source_url="previous"):
+            if "hls.tv" in item.url.lower():
+                continue
             idx = match_channel(item, tvg_map, alias_map)
             if idx is not None:
                 prev.setdefault(idx, []).append(item)
@@ -353,9 +369,14 @@ def load_previous_playlist(alias_map: Dict[str, int], tvg_map: Dict[str, int]) -
     return prev
 
 
-def quality_sort_key(item: StreamItem) -> Tuple[int, int, int, int, int]:
-    """Ключ сортировки потоков от лучшего качества к худшему."""
+def quality_sort_key(item: StreamItem) -> Tuple[int, int, int, int, int, int]:
+    """Ключ сортировки потоков: сначала чистые потоки без токенов, затем по качеству."""
+    low_url = item.url.lower()
+    is_token_free = 0 if any(
+        bad in low_url for bad in ("token=", "uspeh.my", "hls.tv", "ott.blue", "ott.pink")
+    ) else 1
     return (
+        is_token_free,
         item.res_height,
         item.name_quality,
         item.bandwidth,
