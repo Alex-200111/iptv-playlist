@@ -1,0 +1,374 @@
+{
+  "epg_sources": [
+    "https://iptv-epg.org/files/epg-ua.xml.gz",
+    "https://iptv-epg.org/files/epg-ru.xml.gz"
+  ],
+  "channels": [
+    {
+      "name": "1+1 Марафон",
+      "group": "Украина — Новости",
+      "tvg_ids": ["1plus1.ua", "1+1.ua", "1plus1marafon.ua"],
+      "aliases": ["1+1 марафон", "1+1 marathon", "1+1 marafon", "1+1 (марафон)", "1+1 єдині новини", "1+1 единые новости", "1+1"]
+    },
+    {
+      "name": "Ми — Україна",
+      "group": "Украина — Новости",
+      "tvg_ids": ["MyUkraina.ua", "My-Ukraina.ua", "WeUkraine.ua"],
+      "aliases": ["ми — україна", "ми - україна", "ми україна", "мы — украина", "мы - украина", "мы украина", "we ukraine", "my ukraina", "my-ukraina"]
+    },
+    {
+      "name": "Еспресо TV",
+      "group": "Украина — Новости",
+      "tvg_ids": ["EspresoTV.ua", "Espreso.ua"],
+      "aliases": ["еспресо tv", "еспресо тв", "еспресо", "эспрессо тв", "эспрессо tv", "эспрессо", "espreso tv", "espreso", "espresotv"]
+    },
+    {
+      "name": "24 Канал",
+      "group": "Украина — Новости",
+      "tvg_ids": ["24Kanal.ua", "24TV.ua"],
+      "aliases": ["24 канал", "канал 24", "24 tv", "24tv", "24 news"]
+    },
+    {
+      "name": "5 канал",
+      "group": "Украина — Новости",
+      "tvg_ids": ["5Kanal.ua", "5Channel.ua"],
+      "aliases": ["5 канал", "5 channel", "5kanal", "пятый канал", "5tv ua"]
+    },
+    {
+      "name": "Рада",
+      "group": "Украина — Новости",
+      "tvg_ids": ["Rada.ua", "RadaTV.ua"],
+      "aliases": ["рада", "телеканал рада", "rada", "rada tv", "tv rada"]
+    },
+    {
+      "name": "Прямий",
+      "group": "Украина — Новости",
+      "tvg_ids": ["Pryamyy.ua", "Pryamiy.ua", "PRM.ua"],
+      "aliases": ["прямий", "прямой", "pryamyy", "pryamiy", "prm"]
+    },
+    {
+      "name": "FREEДОМ",
+      "group": "Украина — Новости",
+      "tvg_ids": ["Freedom.ua", "UATV.ua"],
+      "aliases": ["freeдом", "freedom", "фридом", "фрідом", "uatv", "дом/freedom", "freeдом uatv"]
+    },
+    {
+      "name": "Армія ТБ",
+      "group": "Украина — Новости",
+      "tvg_ids": ["ArmyTV.ua", "ArmiyaTV.ua"],
+      "aliases": ["армія тб", "армия тв", "army tv", "armiya tv", "armiya tb"]
+    },
+    {
+      "name": "1+1 Україна",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["1plus1Ukraina.ua", "1plus1Ukraine.ua"],
+      "aliases": ["1+1 україна", "1+1 украина", "1+1 ukraine", "1+1 ukraina"]
+    },
+    {
+      "name": "1+1 International",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["1plus1International.ua"],
+      "aliases": ["1+1 international", "1+1 int", "1+1 міжнародний", "1+1 международный"]
+    },
+    {
+      "name": "2+2",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["2plus2.ua", "2+2.ua"],
+      "aliases": ["2+2", "2 plus 2", "2plus2"]
+    },
+    {
+      "name": "ICTV",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["ICTV.ua"],
+      "aliases": ["ictv", "айситиви", "айсітіві"]
+    },
+    {
+      "name": "ICTV2",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["ICTV2.ua"],
+      "aliases": ["ictv2", "ictv 2", "айситиви 2", "айсітіві 2"]
+    },
+    {
+      "name": "СТБ",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["STB.ua"],
+      "aliases": ["стб", "stb"]
+    },
+    {
+      "name": "Ми — Україна+",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["MyUkrainaPlus.ua", "WeUkrainePlus.ua"],
+      "aliases": ["ми — україна+", "ми - україна+", "ми україна+", "мы — украина+", "мы - украина+", "мы украина+", "we ukraine+", "my ukraina+", "my-ukraina+"]
+    },
+    {
+      "name": "Інтер",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Inter.ua"],
+      "aliases": ["інтер", "интер", "inter"]
+    },
+    {
+      "name": "Інтер+",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["InterPlus.ua"],
+      "aliases": ["інтер+", "интер+", "inter+", "inter plus"]
+    },
+    {
+      "name": "НТН",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["NTN.ua"],
+      "aliases": ["нтн", "ntn"]
+    },
+    {
+      "name": "Конкурент",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Konkurent.ua", "KonkurentTV.ua"],
+      "aliases": ["конкурент", "конкурент тв", "konkurent", "konkurent tv"]
+    },
+    {
+      "name": "Перший",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Pershyi.ua", "SuspilnePershyi.ua", "UAPershyi.ua"],
+      "aliases": ["перший", "перший канал", "суспільне перший", "перший національний", "ua: перший", "ua перший", "pershyi", "pershyy", "suspilne pershyi"]
+    },
+    {
+      "name": "ТЕТ",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["TET.ua"],
+      "aliases": ["тет", "tet"]
+    },
+    {
+      "name": "Бігуді",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Bigudi.ua"],
+      "aliases": ["бігуді", "бигуди", "bigudi"]
+    },
+    {
+      "name": "Новий Канал",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["NovyiKanal.ua", "NovyChannel.ua"],
+      "aliases": ["новий канал", "новый канал", "новий", "новый", "novyi kanal", "novy channel", "noviy kanal"]
+    },
+    {
+      "name": "ОЦЕ",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["OCE.ua", "Otse.ua", "OCETV.ua"],
+      "aliases": ["оце", "оце тв", "oce", "otse", "oce tv", "otse tv"]
+    },
+    {
+      "name": "super+",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["SuperPlus.ua"],
+      "aliases": ["super+", "super +", "супер+", "супер +", "super plus"]
+    },
+    {
+      "name": "К1",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["K1.ua"],
+      "aliases": ["к1", "k1"]
+    },
+    {
+      "name": "К2",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["K2.ua"],
+      "aliases": ["к2", "k2"]
+    },
+    {
+      "name": "Сонце",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Sonce.ua", "Sontse.ua"],
+      "aliases": ["сонце", "солнце", "sontse", "sonce"]
+    },
+    {
+      "name": "Сонце+",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["SoncePlus.ua", "SontsePlus.ua"],
+      "aliases": ["сонце+", "солнце+", "sontse+", "sonce+", "sonce plus"]
+    },
+    {
+      "name": "ДІМ",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Dim.ua", "Dom.ua"],
+      "aliases": ["дім", "дом", "dim", "dom", "канал дім", "телеканал дім"]
+    },
+    {
+      "name": "ПлюсПлюс",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["PlusPlus.ua"],
+      "aliases": ["плюсплюс", "плюс плюс", "plusplus", "plus plus", "plus+"]
+    },
+    {
+      "name": "Піксель",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["Pixel.ua", "PixelTV.ua"],
+      "aliases": ["піксель", "пиксель", "pixel", "pixel tv", "piksel"]
+    },
+    {
+      "name": "СВІТ+",
+      "group": "Украина — Развлекательные",
+      "tvg_ids": ["SvitPlus.ua"],
+      "aliases": ["світ+", "світ +", "svit+", "svit +", "svit plus"]
+    },
+    {
+      "name": "Мега",
+      "group": "Украина — Кино и познавательные",
+      "tvg_ids": ["Mega.ua"],
+      "aliases": ["мега", "mega"]
+    },
+    {
+      "name": "Zoom",
+      "group": "Украина — Кино и познавательные",
+      "tvg_ids": ["Zoom.ua"],
+      "aliases": ["zoom", "зум", "zoom tv"]
+    },
+    {
+      "name": "ECO TV",
+      "group": "Украина — Кино и познавательные",
+      "tvg_ids": ["ECOTV.ua", "EcoTV.ua"],
+      "aliases": ["eco tv", "ecotv", "еко тв", "эко тв", "eko tv"]
+    },
+    {
+      "name": "Суспільне Культура",
+      "group": "Украина — Кино и познавательные",
+      "tvg_ids": ["SuspilneKultura.ua", "SuspilneCulture.ua", "UAKultura.ua"],
+      "aliases": ["суспільне культура", "суспільне. культура", "общественное культура", "suspilne kultura", "suspilne culture", "ua: культура", "ua культура"]
+    },
+    {
+      "name": "Суспільне Спорт",
+      "group": "Украина — Спорт и музыка",
+      "tvg_ids": ["SuspilneSport.ua", "UASport.ua"],
+      "aliases": ["суспільне спорт", "суспільне. спорт", "общественное спорт", "suspilne sport", "ua: спорт"]
+    },
+    {
+      "name": "М1",
+      "group": "Украина — Спорт и музыка",
+      "tvg_ids": ["M1.ua"],
+      "aliases": ["м1", "m1", "m1 ukraine"]
+    },
+    {
+      "name": "М2",
+      "group": "Украина — Спорт и музыка",
+      "tvg_ids": ["M2.ua"],
+      "aliases": ["м2", "m2", "m2 ukraine"]
+    },
+    {
+      "name": "Первый канал",
+      "group": "Россия",
+      "tvg_ids": ["PervyjKanal.ru", "ChannelOne.ru", "1tv.ru"],
+      "aliases": ["первый канал", "первый", "1 канал", "channel one", "perviy kanal", "pervyi kanal", "pervyj kanal", "1tv"]
+    },
+    {
+      "name": "Россия 1",
+      "group": "Россия",
+      "tvg_ids": ["Rossiya1.ru", "Russia1.ru"],
+      "aliases": ["россия 1", "россия-1", "russia 1", "rossiya 1"]
+    },
+    {
+      "name": "НТВ",
+      "group": "Россия",
+      "tvg_ids": ["NTV.ru"],
+      "aliases": ["нтв", "ntv"]
+    },
+    {
+      "name": "ТНТ",
+      "group": "Россия",
+      "tvg_ids": ["TNT.ru"],
+      "aliases": ["тнт", "tnt"]
+    },
+    {
+      "name": "СТС",
+      "group": "Россия",
+      "tvg_ids": ["STS.ru", "CTC.ru"],
+      "aliases": ["стс", "sts", "ctc"]
+    },
+    {
+      "name": "РЕН ТВ",
+      "group": "Россия",
+      "tvg_ids": ["RENTV.ru", "RenTV.ru"],
+      "aliases": ["рен тв", "рен-тв", "рен", "ren tv", "rentv"]
+    },
+    {
+      "name": "Пятница",
+      "group": "Россия",
+      "tvg_ids": ["Pyatnitsa.ru", "Friday.ru"],
+      "aliases": ["пятница", "пятница!", "pyatnitsa", "pyatnica", "friday"]
+    },
+    {
+      "name": "Домашний",
+      "group": "Россия",
+      "tvg_ids": ["Domashniy.ru", "Domashny.ru"],
+      "aliases": ["домашний", "domashniy", "domashny"]
+    },
+    {
+      "name": "ТВ-3",
+      "group": "Россия",
+      "tvg_ids": ["TV3.ru"],
+      "aliases": ["тв-3", "тв 3", "тв3", "tv-3", "tv 3", "tv3"]
+    },
+    {
+      "name": "Звезда",
+      "group": "Россия",
+      "tvg_ids": ["Zvezda.ru"],
+      "aliases": ["звезда", "телеканал звезда", "zvezda", "tv zvezda"]
+    },
+    {
+      "name": "Матч ТВ",
+      "group": "Россия",
+      "tvg_ids": ["MatchTV.ru"],
+      "aliases": ["матч тв", "матч!", "матч", "match tv", "match!", "matchtv"]
+    },
+    {
+      "name": "Карусель",
+      "group": "Россия",
+      "tvg_ids": ["Karusel.ru"],
+      "aliases": ["карусель", "karusel", "carousel"]
+    },
+    {
+      "name": "Мир",
+      "group": "Россия",
+      "tvg_ids": ["Mir.ru"],
+      "aliases": ["мир", "тк мир", "телеканал мир", "mir", "mir tv"]
+    },
+    {
+      "name": "ТВ Центр",
+      "group": "Россия",
+      "tvg_ids": ["TVCenter.ru", "TVC.ru"],
+      "aliases": ["тв центр", "тв-центр", "твц", "tv center", "tv tsentr", "tvc"]
+    },
+    {
+      "name": "Россия К",
+      "group": "Россия",
+      "tvg_ids": ["RossiyaK.ru", "RossiyaKultura.ru", "RussiaK.ru"],
+      "aliases": ["россия к", "россия-к", "россия культура", "культура", "russia k", "rossiya k", "rossiya kultura"]
+    },
+    {
+      "name": "Россия 24",
+      "group": "Россия",
+      "tvg_ids": ["Rossiya24.ru", "Russia24.ru"],
+      "aliases": ["россия 24", "россия-24", "russia 24", "rossiya 24"]
+    },
+    {
+      "name": "Че",
+      "group": "Россия",
+      "tvg_ids": ["Che.ru"],
+      "aliases": ["че", "че!", "телеканал че", "che", "che tv"]
+    },
+    {
+      "name": "2x2",
+      "group": "Россия",
+      "tvg_ids": ["2x2.ru"],
+      "aliases": ["2x2", "2х2", "дважды два"]
+    },
+    {
+      "name": "Ю",
+      "group": "Россия",
+      "tvg_ids": ["U.ru", "Yu.ru", "UTV.ru"],
+      "aliases": ["ю", "канал ю", "телеканал ю", "yu", "u tv", "u-tv"]
+    },
+    {
+      "name": "Муз-ТВ",
+      "group": "Россия",
+      "tvg_ids": ["MuzTV.ru"],
+      "aliases": ["муз-тв", "муз тв", "музтв", "muz-tv", "muz tv", "muztv"]
+    }
+  ]
+}
